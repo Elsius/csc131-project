@@ -12,4 +12,4 @@ Our project is to create a health data application that tracks and calculates us
 # Compile and run
 1. Place the SQLite JDBC Driver JAR file in the app directory. 
 2. `javac Main.java`
-3. `java -classpath ".;sqlite-jdbc-VERSION.jar Main` where VERSION is the version of SQLite JDBC Driver you are using. If you are not using Windows, use `:` instead of `;`.
+3. `java -classpath ".;sqlite-jdbc-VERSION.jar" Main` where VERSION is the version of SQLite JDBC Driver you are using. If you are not using Windows, use `:` instead of `;`.
