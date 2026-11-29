@@ -16,6 +16,7 @@ public class DashboardUI{
 	   	// Creating objects
       	JFrame frame = new JFrame("Health Data Dashboard");
       	JLabel welcomelabel = new JLabel("Welcome to your personal health data dashboard!");
+	   	JButton addPatientInfoButton = new JButton("Add Patient Info");
       	JButton addRecordButton = new JButton("Add Health Record");
       	JButton viewRecordButton = new JButton("View Health Record");
       	JButton profileButton = new JButton("Profile");
@@ -28,6 +29,11 @@ public class DashboardUI{
 			JOptionPane.showMessageDialog(frame, "Logged in as: " + username, "Profile", JOptionPane.INFORMATION_MESSAGE);
 	   	});
 
+	   //add patient entry button, opens AddPatientInfoUI
+	   	addPatientInfoButton.addActionListener(e -> {
+		   frame.dispose();
+		   new AddPatientInfoUI(username);
+	   });
 	   	//add health data button will open add health data ui
 	   	addRecordButton.addActionListener(e -> {
             frame.dispose();
@@ -50,6 +56,7 @@ public class DashboardUI{
     	panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
 	   	panel.add(usernameLabel);
       	panel.add(welcomelabel);
+	  	panel.add(addPatientInfoButton);
 	   	panel.add(addRecordButton);
       	panel.add(viewRecordButton);
       	panel.add(profileButton);
@@ -57,6 +64,7 @@ public class DashboardUI{
 
       	//Center Everything
       	welcomelabel.setAlignmentX(Component.CENTER_ALIGNMENT);
+	  	addPatientInfoButton.setAlignmentX(Component.CENTER_ALIGNMENT);
       	addRecordButton.setAlignmentX(Component.CENTER_ALIGNMENT);
       	viewRecordButton.setAlignmentX(Component.CENTER_ALIGNMENT);
       	profileButton.setAlignmentX(Component.CENTER_ALIGNMENT);

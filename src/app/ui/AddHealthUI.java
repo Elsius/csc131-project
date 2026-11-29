@@ -10,7 +10,6 @@ import java.awt.*;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import javax.swing.*;
-import databasehandler.databaseHandler;
 import exercise.Exercise;
 
 public class AddHealthUI {
@@ -21,10 +20,7 @@ public class AddHealthUI {
         //Grid with 8 rows and 2 columns
         JPanel panel = new JPanel(new GridLayout(8, 2, 10, 10));
 
-        //Text fields for patient and exercise info
-        JTextField nameField = new JTextField(15);
-        JTextField heightField = new JTextField(15);
-        JTextField weightField = new JTextField(15);
+        //Text fields for exercise info
         JTextField exerciseField = new JTextField(15);
         JTextField repsField = new JTextField(15);
         JTextField durationField = new JTextField(15);
@@ -36,12 +32,6 @@ public class AddHealthUI {
 
         //Panel Settings
         //Each label is added before its field so they line up in the grid
-        panel.add(new JLabel("Name:"));
-        panel.add(nameField);
-        panel.add(new JLabel("Height (inches):"));
-        panel.add(heightField);
-        panel.add(new JLabel("Weight (lbs):"));
-        panel.add(weightField);
         panel.add(new JLabel("Exercise Name:"));
         panel.add(exerciseField);
         panel.add(new JLabel("Reps:"));
@@ -58,14 +48,11 @@ public class AddHealthUI {
             //If any number field has letters in it, the catch shows an error
             try {
                 //Read the text boxes and convert the numbers
-                String name = nameField.getText().trim();
-                float height = Float.parseFloat(heightField.getText().trim());
-                float weight = Float.parseFloat(weightField.getText().trim());
                 String exerciseName = exerciseField.getText().trim();
 
-                //Makes sure the name and exercise name aren't blank
-                if (name.isEmpty() || exerciseName.isEmpty()) {
-                    JOptionPane.showMessageDialog(frame, "Please fill in the name and exercise.",
+                //Makes sure the exercise name isn't blank
+                if (exerciseName.isEmpty()) {
+                    JOptionPane.showMessageDialog(frame, "Please fill in the exercise.",
                             "Error", JOptionPane.ERROR_MESSAGE);
                     return;
                 }
@@ -77,9 +64,6 @@ public class AddHealthUI {
                 // Today's date as YYYYMMDD
                 int today = Integer.parseInt(
                         LocalDate.now().format(DateTimeFormatter.ofPattern("yyyyMMdd")));
-
-                //Send patient info to the users table
-                databaseHandler.savePatientInfo(username, name, height, weight);
 
                 //Create the exercise and send to Exercise table
                 Exercise exercise = new Exercise(exerciseName, duration, exWeight, today);
