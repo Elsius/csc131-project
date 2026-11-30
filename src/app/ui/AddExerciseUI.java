@@ -1,5 +1,5 @@
 /*
- * AddHealthUI
+ * AddExerciseUI
  * Lets the user enter one exercise entry including exercise name, duration, weights used, and reps.
  * 11/29/2026
  * Authors: xalisha
@@ -12,11 +12,11 @@ import java.time.format.DateTimeFormatter;
 import javax.swing.*;
 import exercise.Exercise;
 
-public class AddHealthUI {
-    public AddHealthUI(String username) {
+public class AddExerciseUI {
+    public AddExerciseUI(String username) {
 
         //Creating objects
-        JFrame frame = new JFrame("Add Health Record");
+        JFrame frame = new JFrame("Add An Exercise");
         //Grid with 5 rows and 2 columns
         JPanel panel = new JPanel(new GridLayout(5, 2, 10, 10));
 
@@ -71,7 +71,7 @@ public class AddHealthUI {
                 exercise.saveToDatabase(username);
 
                 //Swap back to Dashboard
-                JOptionPane.showMessageDialog(frame, "Health record saved!");
+                JOptionPane.showMessageDialog(frame, "Exercise saved!");
                 frame.dispose();
                 new DashboardUI(username);
             } catch (NumberFormatException ex) {
