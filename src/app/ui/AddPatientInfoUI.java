@@ -33,27 +33,34 @@ public class AddPatientInfoUI {
         panel.add(saveButton);
         panel.add(backButton);
 
-        //Save button saves patient info and exercise to database
+        //Save button saves patient info to database
         saveButton.addActionListener(e -> {
             //If any number field has letters in it, the catch shows an error
             try {
                 //Read the text boxes and convert the numbers
                 String name = nameField.getText().trim();
+
+                //Makes sure the name isn't blank
+                if (name.isEmpty()) {
+                    JOptionPane.showMessageDialog(frame, "Please fill in the name.", "Error", JOptionPane.ERROR_MESSAGE);
+                    return;
+                }
+                
                 float height = Float.parseFloat(heightField.getText().trim());
                 float weight = Float.parseFloat(weightField.getText().trim());
 
                 //Send patient info to the users table
                 databaseHandler.savePatientInfo(username, name, height, weight);
+                
                 //Swap back to Dashboard
                 JOptionPane.showMessageDialog(frame, "Patient info saved!");
                 frame.dispose();
                 new DashboardUI(username);
 
             } catch (NumberFormatException ex) {
-                //Runs when height, weight, reps, duration, or weight used is not a number
+                //Runs when height or weight is not a number
                 JOptionPane.showMessageDialog(frame,
-                        "Error saving patient information!",
-                        "Error", JOptionPane.ERROR_MESSAGE);
+                        "Height and weight must be numbers.", "Error", JOptionPane.ERROR_MESSAGE);
             }
         });
         //Back button returns to dashboard without saving
