@@ -1,7 +1,7 @@
 /*
  * ViewHealthDataUI
  *
- * Last Update: 11/27/2026
+ * Last updated: 11/30/2026
  *
  * Authors: kcompsci9, xalisha
  */
@@ -55,11 +55,11 @@ public class ViewHealthDataUI{
       	panel.add(exerciseTitle);
 
      	//Center Everything
-      	patientTitle.setAlignmentX(JLabel.CENTER_ALIGNMENT);
-      	nameLabel.setAlignmentX(JLabel.CENTER_ALIGNMENT);
-      	heightLabel.setAlignmentX(JLabel.CENTER_ALIGNMENT);
-      	weightLabel.setAlignmentX(JLabel.CENTER_ALIGNMENT);
-      	exerciseTitle.setAlignmentX(JLabel.CENTER_ALIGNMENT);
+      	patientTitle.setAlignmentX(Component.CENTER_ALIGNMENT);
+      	nameLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
+      	heightLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
+      	weightLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
+      	exerciseTitle.setAlignmentX(Component.CENTER_ALIGNMENT);
 
 	   	//Exercise table
 	   	String[] columns = {"Date", "Exercise Name", "Reps", "Duration (minutes)", "Weight Used (lbs)"};
