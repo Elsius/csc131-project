@@ -2,15 +2,13 @@
  * LoginUI
  * This is the first window that appears when the user runs the application.
  * The user authenticates here to access the rest of the application.
- * 11/26/2026
+ * Last updated: 11/30/2026
  * Authors: kcompsci9, TyDiCicco, xalisha
  */
 package ui;
 
 import java.awt.*;
 import javax.swing.*;
-import ui.DashboardUI;
-import ui.NewUser;
 import databasehandler.databaseHandler;
 
 public class LoginUI{
