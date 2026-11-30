@@ -1,7 +1,7 @@
 /*
  * DashboardUI
  *
- * Last updated: 11/29/2026
+ * Last updated: 11/30/2026
  *
  * Authors: kcompsci9, xalisha
  */
@@ -9,7 +9,6 @@ package ui;
 
 import java.awt.*;
 import javax.swing.*;
-import ui.ViewHealthDataUI;
 
 public class DashboardUI{
    public DashboardUI(String username){
