@@ -60,7 +60,7 @@ public class ExerciseHistory {
             // Attempt to query the database.
             try (ResultSet result = preparedStatement.executeQuery()) {
                 // If the query is successful, then update the exercise list.
-                exercises = new ArrayList<>();
+				this.exercises = new ArrayList<>();
 
                 // loops through results, constructs an Exercise object, adds to
 				// "exercises" list
@@ -74,7 +74,7 @@ public class ExerciseHistory {
 													 resultWeight,
 													 resultDate);
                     newEntry.setReps(result.getInt("Reps"));
-                    exercises.add(newEntry);
+					this.exercises.add(newEntry);
                 }
             }
         } catch (SQLException e) {
