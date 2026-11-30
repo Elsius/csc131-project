@@ -1,7 +1,7 @@
 /*
  * AddHealthUI
- * Lets the user enter their name, height, weight and one exercise.
- * 11/28/2026
+ * Lets the user enter one exercise entry including exercise name, duration, weights used, and reps.
+ * 11/29/2026
  * Authors: xalisha
  */
 package ui;
@@ -17,8 +17,8 @@ public class AddHealthUI {
 
         //Creating objects
         JFrame frame = new JFrame("Add Health Record");
-        //Grid with 8 rows and 2 columns
-        JPanel panel = new JPanel(new GridLayout(8, 2, 10, 10));
+        //Grid with 5 rows and 2 columns
+        JPanel panel = new JPanel(new GridLayout(5, 2, 10, 10));
 
         //Text fields for exercise info
         JTextField exerciseField = new JTextField(15);
@@ -43,7 +43,7 @@ public class AddHealthUI {
         panel.add(saveButton);
         panel.add(backButton);
 
-        //Save button saves patient info and exercise to database
+        //Save button saves exercise info to database
         saveButton.addActionListener(e -> {
             //If any number field has letters in it, the catch shows an error
             try {
@@ -75,9 +75,9 @@ public class AddHealthUI {
                 frame.dispose();
                 new DashboardUI(username);
             } catch (NumberFormatException ex) {
-                //Runs when height, weight, reps, duration, or weight used is not a number
+                //Runs when reps, duration, or weight used is not a number
                 JOptionPane.showMessageDialog(frame,
-                        "Height, weight, reps, duration and weight used must be numbers.",
+                        "Reps, duration and weight used must be numbers.",
                         "Error", JOptionPane.ERROR_MESSAGE);
             }
         });
