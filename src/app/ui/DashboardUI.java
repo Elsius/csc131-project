@@ -1,7 +1,7 @@
 /*
  * DashboardUI
  *
- * Last updated: 11/26/2026
+ * Last updated: 11/29/2026
  *
  * Authors: kcompsci9, xalisha
  */
@@ -17,7 +17,7 @@ public class DashboardUI{
       	JFrame frame = new JFrame("Health Data Dashboard");
       	JLabel welcomelabel = new JLabel("Welcome to your personal health data dashboard!");
 	   	JButton addPatientInfoButton = new JButton("Add Patient Info");
-      	JButton addRecordButton = new JButton("Add Health Record");
+      	JButton addRecordButton = new JButton("Add An Exercise");
       	JButton viewRecordButton = new JButton("View Health Record");
       	JButton profileButton = new JButton("Profile");
       	JButton logoutButton = new JButton("Logout");
@@ -34,10 +34,10 @@ public class DashboardUI{
 		   frame.dispose();
 		   new AddPatientInfoUI(username);
 	   });
-	   	//add health data button will open add health data ui
+	   	//add an exercise button will open AddExerciseUI
 	   	addRecordButton.addActionListener(e -> {
             frame.dispose();
-            new AddHealthUI(username);
+            new AddExerciseUI(username);
         });
 	   
 	   	// The logout button will return to login screen
@@ -73,7 +73,7 @@ public class DashboardUI{
 
       	//Frame Settings
       	frame.add(panel);
-      	frame.setSize(500, 300);
+      	frame.setSize(500, 350);
       	frame.setLocationRelativeTo(null);
       	frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
       	frame.setVisible(true);
