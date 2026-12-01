@@ -2,8 +2,45 @@
 CSC131 Project
 # Description
 Our project is to create a health data application that tracks and calculates user health such as sleep, exercise, and eating habits. Users can view their health data over time and obtain a healthier lifestyle through the application’s feedback based on the user’s input data.
+# Features
+- User account creation
+- User login
+- Add an exercise
+- View exercise history
+- Local data storage using SQLite
+- Java Swing GUI
+# Architecture
+- UI: Handles all user interactions through Java Swing GUI.
+- Processing: Processes user input, validates information, and communicates between UI and database.
+- Database: Uses SQLite to store account information and exercise entries.
 # Architecture diagram
 <img alt="Software architecture diagram" src="https://github.com/user-attachments/assets/86b86715-1ad6-416d-8930-50f0f07a3fc9" />
+
+# Project Structure
+
+```text
+src/
+├── ui/
+│   ├── AddExerciseUI.java
+│   ├── AddPatientInfoUI.java
+│   ├── DashboardUI.java
+│   ├── LoginUI.java
+│   ├── NewUser.java
+│   └── ViewHealthDataUI.java
+│
+├── exercise/
+│   ├── Exercise.java
+│   └── ExerciseHistory.java
+│
+├── user/
+│   ├── Patient.java
+│   └── User.java
+│
+├── databasehandler/
+│   └── databaseHandler.java
+│
+└── Main.java
+```
 
 # Development tools
 - Java (JDK 8)
