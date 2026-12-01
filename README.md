@@ -15,12 +15,12 @@ Our project is to create a health data application that tracks and calculates us
 - Database: Uses SQLite to store account information and exercise entries.
 # Architecture diagram
 
-<img width="610" height="764" alt="image" src="https://github.com/user-attachments/assets/29a41015-f822-4a0c-b89b-fece29e54cb1" />
+<img alt="Software architecture diagram" src="https://github.com/user-attachments/assets/29a41015-f822-4a0c-b89b-fece29e54cb1" />
 
 # Project Structure
 
 ```text
-src/
+app/
 ├── ui/
 │   ├── AddExerciseUI.java
 │   ├── AddPatientInfoUI.java
