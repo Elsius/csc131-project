@@ -14,7 +14,8 @@ Our project is to create a health data application that tracks and calculates us
 - Processing: Processes user input, validates information, and communicates between UI and database.
 - Database: Uses SQLite to store account information and exercise entries.
 # Architecture diagram
-<img alt="Software architecture diagram" src="https://github.com/user-attachments/assets/86b86715-1ad6-416d-8930-50f0f07a3fc9" />
+
+<img width="610" height="764" alt="image" src="https://github.com/user-attachments/assets/29a41015-f822-4a0c-b89b-fece29e54cb1" />
 
 # Project Structure
 
